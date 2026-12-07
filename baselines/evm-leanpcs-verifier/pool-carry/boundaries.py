@@ -1,7 +1,6 @@
 """Exercise complete small trees by changing only TREE_DEPTH in both pool sources."""
 from hashlib import sha256
-import json
-from replay import HERE, CLAIM, POOL, BRANCH, DEPOSIT, build, call_data, get, local_chain, pay, tx, w
+from replay import HERE, CLAIM, POOL, BRANCH, DEPOSIT, build, call_data, get, local_chain, pay, tx, w, revert_data
 
 def run(source, d):
     marker = 'uint256 public constant TREE_DEPTH = 20'
@@ -15,23 +14,15 @@ def run(source, d):
             slots = ['currentRoot()', 'currentEpoch()', 'nextLeafIndex()']
             return [get(call, addr, call_data(pool, sig)).hex() for sig in slots] + [
                 get(call, addr, call_data(pool, BRANCH, i)).hex() for i in range(d)]
-        def failure(calldata, amount):
-            try:
-                call('eth_call', [{'from': sender, 'to': addr, 'value': hex(amount), 'data':'0x'+calldata.hex()}, 'latest'])
-            except RuntimeError as ex:
-                detail = ex.args[0]
-                assert 'revert' in detail['message'].lower(), detail
-                return detail.get('data')
-            raise AssertionError('expected a revert')
         states.append(observe())
         for n in range(2**d):
             cm = sha256(str(n).encode()).digest() if n % 3 == 0 else bytes(32)
             pay(call, sender, addr, call_data(pool, DEPOSIT, int.from_bytes(cm)), 1)
             states.append(observe())
-        too_many = failure(call_data(pool, DEPOSIT, 1), 1)
-        out_of_range = failure(call_data(pool, BRANCH, d), 0)
+        too_many = revert_data(call, sender, addr, call_data(pool, DEPOSIT, 1), 1)
+        out_of_range = revert_data(call, sender, addr, call_data(pool, BRANCH, d), 0)
         assert states[-1] == observe()
-        assert failure(call_data(pool, 'zeros(uint256)', d), 0) == out_of_range
+        assert revert_data(call, sender, addr, call_data(pool, 'zeros(uint256)', d), 0) == out_of_range
     return states, too_many, out_of_range
 
 if __name__ == '__main__':

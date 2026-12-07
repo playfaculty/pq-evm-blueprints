@@ -57,6 +57,17 @@ def get(call, addr, data):
     return bytes.fromhex(call('eth_call', [{'to': addr, 'data': '0x' + data.hex()}, 'latest'])[2:])
 
 
+def revert_data(call, sender, addr, data, amount=0):
+    arg = {'from': sender, 'to': addr, 'value': hex(amount), 'data':'0x'+data.hex()}
+    try:
+        call('eth_call', [arg, 'latest'])
+    except RuntimeError as exc:
+        error = exc.args[0]
+        assert 'revert' in error['message'].lower(), error
+        return error['data']
+    raise AssertionError('expected a revert')
+
+
 def balance(call, addr):
     return int(call('eth_getBalance', [addr, 'latest']), 16)
 
@@ -92,6 +103,9 @@ def trial(verifier, pool, relay, fixture, last):
         created = deploy(pool, w(v) + w(CLAIM['vk']) + w(root0))
         dest = created['contractAddress']
         assert dest == CLAIM['pool']
+        bounds = {f'{sig}/{n}': revert_data(call, sender, dest, call_data(pool, sig, n))
+                  for sig in (BRANCH, 'zeros(uint256)') for n in (20, 21, 2**256-1)}
+        assert set(bounds.values()) == {'0x'}, bounds
         proxy = deploy(relay)['contractAddress']
         fixture = dict(fixture)
         assert fixture['depsHash'] == CLAIM['depsHash'] and fixture['claimCount'] == 1
@@ -137,7 +151,7 @@ def trial(verifier, pool, relay, fixture, last):
                     assert '0x'+values[0] == CLAIM['root']
                 deposits.append([int(receipt['gasUsed'], 16), digest(bytes.fromhex(''.join(values)))])
         return dict(poolRuntimeBytes=len(pool['deployedBytecode']['object'])//2,
-                    deploymentGas=int(created['gasUsed'], 16), getter19=access,
+                    deploymentGas=int(created['gasUsed'], 16), getter19=access, outOfRange=bounds,
                     proofBytes=(len(fixture['whirProofHex'])-2)//2,
                     calldataBytes=len(data), calldataZeroBytes=data.count(0), calldataSHA256=digest(data),
                     deposits=deposits, spends=spends)

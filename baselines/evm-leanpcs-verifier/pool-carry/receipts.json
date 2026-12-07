@@ -9,6 +9,14 @@
           23828
         ]
       ],
+      "outOfRange": {
+        "filledSubtrees(uint256)/20": "0x",
+        "filledSubtrees(uint256)/21": "0x",
+        "filledSubtrees(uint256)/115792089237316195423570985008687907853269984665640564039457584007913129639935": "0x",
+        "zeros(uint256)/20": "0x",
+        "zeros(uint256)/21": "0x",
+        "zeros(uint256)/115792089237316195423570985008687907853269984665640564039457584007913129639935": "0x"
+      },
       "proofBytes": 64016,
       "calldataBytes": 64868,
       "calldataZeroBytes": 2021,
@@ -41,6 +49,14 @@
           35085
         ]
       ],
+      "outOfRange": {
+        "filledSubtrees(uint256)/20": "0x",
+        "filledSubtrees(uint256)/21": "0x",
+        "filledSubtrees(uint256)/115792089237316195423570985008687907853269984665640564039457584007913129639935": "0x",
+        "zeros(uint256)/20": "0x",
+        "zeros(uint256)/21": "0x",
+        "zeros(uint256)/115792089237316195423570985008687907853269984665640564039457584007913129639935": "0x"
+      },
       "proofBytes": 64016,
       "calldataBytes": 64868,
       "calldataZeroBytes": 2021,
@@ -95,6 +111,14 @@
           23828
         ]
       ],
+      "outOfRange": {
+        "filledSubtrees(uint256)/20": "0x",
+        "filledSubtrees(uint256)/21": "0x",
+        "filledSubtrees(uint256)/115792089237316195423570985008687907853269984665640564039457584007913129639935": "0x",
+        "zeros(uint256)/20": "0x",
+        "zeros(uint256)/21": "0x",
+        "zeros(uint256)/115792089237316195423570985008687907853269984665640564039457584007913129639935": "0x"
+      },
       "proofBytes": 64016,
       "calldataBytes": 64868,
       "calldataZeroBytes": 2021,
@@ -797,6 +821,14 @@
           34975
         ]
       ],
+      "outOfRange": {
+        "filledSubtrees(uint256)/20": "0x",
+        "filledSubtrees(uint256)/21": "0x",
+        "filledSubtrees(uint256)/115792089237316195423570985008687907853269984665640564039457584007913129639935": "0x",
+        "zeros(uint256)/20": "0x",
+        "zeros(uint256)/21": "0x",
+        "zeros(uint256)/115792089237316195423570985008687907853269984665640564039457584007913129639935": "0x"
+      },
       "proofBytes": 64016,
       "calldataBytes": 64868,
       "calldataZeroBytes": 2021,
