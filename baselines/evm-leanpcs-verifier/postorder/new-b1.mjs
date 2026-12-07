@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {hex,keccak,prove,replay} from './src/whir-dfs.mjs?variant=v7';
+const depsHash = hex(keccak(Buffer.from('V7-WHIR-postorder-positive-one-claim-benchmark')));
+const proof = prove(2,depsHash,1);
+const whirProofHex = typeof proof === 'string' ? proof : Buffer.isBuffer(proof) ? hex(proof) : proof.whirProofHex;
+const check = replay(2,depsHash,1,whirProofHex);
+assert.ok(check.accepted);
+fs.writeFileSync('review/v7-honest-b1.json',JSON.stringify({profileId:2,claimCount:1,depsHash,whirProofHex})+'\n');
+console.log('positive B=1 Johnson proof', (whirProofHex.length-2)/2, 'bytes');

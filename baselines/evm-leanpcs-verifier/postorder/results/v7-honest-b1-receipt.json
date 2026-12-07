@@ -1,0 +1,28 @@
+{
+  "baseline": {
+    "claims": 1,
+    "profile": "johnson128",
+    "depsHash": "0xe20c5652efa6be7d733cc31d1eeb5a409f7d31de8a9482615a6da4cd41dd400d",
+    "proofSHA256": "e6cc0ea57d82be5aa119cbbab185814cd8aee7af4991ab4fdd4dc529c00e0f42",
+    "abiSHA256": "6053c2ef9d2c622e005aaf5dd38567a8300401fb8a6eca45ec44f24506c7ab75",
+    "proofBytes": 63280,
+    "abiBytes": 63460,
+    "abiZero": 1591,
+    "freshTxGasUsed": 2918289,
+    "standaloneExecution": 1901021,
+    "executionPlus16B": 2916381
+  },
+  "variant": {
+    "claims": 1,
+    "profile": "johnson128",
+    "depsHash": "0xe20c5652efa6be7d733cc31d1eeb5a409f7d31de8a9482615a6da4cd41dd400d",
+    "proofSHA256": "6bf5823da86271285e3b9927d0e229d7297411d4bdae1ff6d4872b9cbf57e8b3",
+    "abiSHA256": "e79f53a7205a43f76764dfa6a7f8ab147b5e3cb2952f708fb74ede0ebd90d482",
+    "proofBytes": 63280,
+    "abiBytes": 63460,
+    "abiZero": 1591,
+    "freshTxGasUsed": 2808840,
+    "standaloneExecution": 1791572,
+    "executionPlus16B": 2806932
+  }
+}

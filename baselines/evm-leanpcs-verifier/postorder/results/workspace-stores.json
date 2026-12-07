@@ -1,0 +1,296 @@
+[
+  {
+    "profile": "mca128",
+    "key": "1",
+    "rounds": [
+      {
+        "depth": 20,
+        "queries": 21,
+        "siblingCount": 313,
+        "height": 20,
+        "forks": 20,
+        "unary": 313,
+        "bulkStores": 686,
+        "stackStores": 41
+      },
+      {
+        "depth": 19,
+        "queries": 15,
+        "siblingCount": 216,
+        "height": 19,
+        "forks": 14,
+        "unary": 216,
+        "bulkStores": 479,
+        "stackStores": 29
+      },
+      {
+        "depth": 17,
+        "queries": 13,
+        "siblingCount": 156,
+        "height": 17,
+        "forks": 12,
+        "unary": 156,
+        "bulkStores": 353,
+        "stackStores": 25
+      },
+      {
+        "depth": 17,
+        "queries": 10,
+        "siblingCount": 130,
+        "height": 17,
+        "forks": 9,
+        "unary": 130,
+        "bulkStores": 295,
+        "stackStores": 19
+      }
+    ],
+    "bulkStores": 1813,
+    "stackStores": 114,
+    "savedStores": 1699
+  },
+  {
+    "profile": "mca128",
+    "key": "64",
+    "rounds": [
+      {
+        "depth": 20,
+        "queries": 21,
+        "siblingCount": 323,
+        "height": 20,
+        "forks": 20,
+        "unary": 323,
+        "bulkStores": 706,
+        "stackStores": 41
+      },
+      {
+        "depth": 19,
+        "queries": 15,
+        "siblingCount": 215,
+        "height": 19,
+        "forks": 14,
+        "unary": 215,
+        "bulkStores": 477,
+        "stackStores": 29
+      },
+      {
+        "depth": 17,
+        "queries": 13,
+        "siblingCount": 161,
+        "height": 17,
+        "forks": 12,
+        "unary": 161,
+        "bulkStores": 363,
+        "stackStores": 25
+      },
+      {
+        "depth": 17,
+        "queries": 10,
+        "siblingCount": 128,
+        "height": 17,
+        "forks": 9,
+        "unary": 128,
+        "bulkStores": 291,
+        "stackStores": 19
+      }
+    ],
+    "bulkStores": 1837,
+    "stackStores": 114,
+    "savedStores": 1723
+  },
+  {
+    "profile": "mca128",
+    "key": "256",
+    "rounds": [
+      {
+        "depth": 20,
+        "queries": 21,
+        "siblingCount": 306,
+        "height": 20,
+        "forks": 20,
+        "unary": 306,
+        "bulkStores": 672,
+        "stackStores": 41
+      },
+      {
+        "depth": 19,
+        "queries": 15,
+        "siblingCount": 214,
+        "height": 19,
+        "forks": 14,
+        "unary": 214,
+        "bulkStores": 475,
+        "stackStores": 29
+      },
+      {
+        "depth": 17,
+        "queries": 13,
+        "siblingCount": 159,
+        "height": 17,
+        "forks": 12,
+        "unary": 159,
+        "bulkStores": 359,
+        "stackStores": 25
+      },
+      {
+        "depth": 17,
+        "queries": 10,
+        "siblingCount": 120,
+        "height": 17,
+        "forks": 9,
+        "unary": 120,
+        "bulkStores": 275,
+        "stackStores": 19
+      }
+    ],
+    "bulkStores": 1781,
+    "stackStores": 114,
+    "savedStores": 1667
+  },
+  {
+    "profile": "mca128",
+    "key": "64-2",
+    "rounds": [
+      {
+        "depth": 20,
+        "queries": 21,
+        "siblingCount": 315,
+        "height": 20,
+        "forks": 20,
+        "unary": 315,
+        "bulkStores": 690,
+        "stackStores": 41
+      },
+      {
+        "depth": 19,
+        "queries": 15,
+        "siblingCount": 205,
+        "height": 19,
+        "forks": 14,
+        "unary": 205,
+        "bulkStores": 457,
+        "stackStores": 29
+      },
+      {
+        "depth": 17,
+        "queries": 13,
+        "siblingCount": 161,
+        "height": 17,
+        "forks": 12,
+        "unary": 161,
+        "bulkStores": 363,
+        "stackStores": 25
+      },
+      {
+        "depth": 17,
+        "queries": 10,
+        "siblingCount": 128,
+        "height": 17,
+        "forks": 9,
+        "unary": 128,
+        "bulkStores": 291,
+        "stackStores": 19
+      }
+    ],
+    "bulkStores": 1801,
+    "stackStores": 114,
+    "savedStores": 1687
+  },
+  {
+    "profile": "johnson128",
+    "key": "64",
+    "rounds": [
+      {
+        "depth": 20,
+        "queries": 42,
+        "siblingCount": 567,
+        "height": 20,
+        "forks": 41,
+        "unary": 567,
+        "bulkStores": 1236,
+        "stackStores": 83
+      },
+      {
+        "depth": 19,
+        "queries": 30,
+        "siblingCount": 397,
+        "height": 19,
+        "forks": 29,
+        "unary": 397,
+        "bulkStores": 871,
+        "stackStores": 59
+      },
+      {
+        "depth": 17,
+        "queries": 26,
+        "siblingCount": 291,
+        "height": 17,
+        "forks": 25,
+        "unary": 291,
+        "bulkStores": 649,
+        "stackStores": 51
+      },
+      {
+        "depth": 17,
+        "queries": 19,
+        "siblingCount": 235,
+        "height": 17,
+        "forks": 18,
+        "unary": 235,
+        "bulkStores": 523,
+        "stackStores": 37
+      }
+    ],
+    "bulkStores": 3279,
+    "stackStores": 230,
+    "savedStores": 3049
+  },
+  {
+    "profile": "johnson128",
+    "key": "64-2",
+    "rounds": [
+      {
+        "depth": 20,
+        "queries": 42,
+        "siblingCount": 580,
+        "height": 20,
+        "forks": 41,
+        "unary": 580,
+        "bulkStores": 1262,
+        "stackStores": 83
+      },
+      {
+        "depth": 19,
+        "queries": 30,
+        "siblingCount": 383,
+        "height": 19,
+        "forks": 29,
+        "unary": 383,
+        "bulkStores": 843,
+        "stackStores": 59
+      },
+      {
+        "depth": 17,
+        "queries": 26,
+        "siblingCount": 292,
+        "height": 17,
+        "forks": 25,
+        "unary": 292,
+        "bulkStores": 651,
+        "stackStores": 51
+      },
+      {
+        "depth": 17,
+        "queries": 19,
+        "siblingCount": 226,
+        "height": 17,
+        "forks": 18,
+        "unary": 226,
+        "bulkStores": 505,
+        "stackStores": 37
+      }
+    ],
+    "bulkStores": 3261,
+    "stackStores": 230,
+    "savedStores": 3031
+  }
+]

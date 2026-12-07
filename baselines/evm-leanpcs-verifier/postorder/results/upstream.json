@@ -1,0 +1,44 @@
+[
+  {
+    "project": "mainline",
+    "file": "contracts/LeanPcs8288Verifier.sol",
+    "url": "https://raw.githubusercontent.com/MuncleUscles/pq-evm-blueprints/ac780403a2f0ab10934b9eeff24bc1e72cc19bda/baselines/evm-leanpcs-verifier/contracts/LeanPcs8288Verifier.sol",
+    "sha256": "0596879fc75712e40fcd53dd96b9697117ac2f37bd236080dcccecc4d3757037"
+  },
+  {
+    "project": "mainline",
+    "file": "artifacts/vectors.json",
+    "url": "https://raw.githubusercontent.com/MuncleUscles/pq-evm-blueprints/ac780403a2f0ab10934b9eeff24bc1e72cc19bda/baselines/evm-leanpcs-verifier/artifacts/vectors.json",
+    "sha256": "44ff9554334367a8b1cc3258506f2356ee49de616b3ce9f4dc1461dd33eb204b"
+  },
+  {
+    "project": "baseline",
+    "file": "contracts/LeanPcs8288VerifierV7.sol",
+    "url": "https://raw.githubusercontent.com/chimera-defi/pq-evm-blueprints/68ff0c8776e19897488c75dc0c856dbc59ce983d/baselines/evm-leanpcs-verifier/contracts/LeanPcs8288VerifierV7.sol",
+    "sha256": "f68b8d52b138d997a168d0105dc41b678df3806974ed4ab45da67da8f5430364"
+  },
+  {
+    "project": "baseline",
+    "file": "test/V7Gas.t.sol",
+    "url": "https://raw.githubusercontent.com/chimera-defi/pq-evm-blueprints/68ff0c8776e19897488c75dc0c856dbc59ce983d/baselines/evm-leanpcs-verifier/test/V7Gas.t.sol",
+    "sha256": "8e365a3cc11a2b61959fd40a2f278a0e877c7349dd061ad24bd23d034c819b3c"
+  },
+  {
+    "project": "v6",
+    "file": "contracts/LeanPcs8288VerifierV6.sol",
+    "url": "https://raw.githubusercontent.com/chimera-defi/pq-evm-blueprints/68ff0c8776e19897488c75dc0c856dbc59ce983d/baselines/evm-leanpcs-verifier/contracts/LeanPcs8288VerifierV6.sol",
+    "sha256": "b45790cf54e513b4ea3a5e1e2cc111f4f47fbfdc2bce8b94c7b069dff1cd4733"
+  },
+  {
+    "project": "v6",
+    "file": "artifacts/vectors-v4.json",
+    "url": "https://raw.githubusercontent.com/chimera-defi/pq-evm-blueprints/68ff0c8776e19897488c75dc0c856dbc59ce983d/baselines/evm-leanpcs-verifier/artifacts/vectors-v4.json",
+    "sha256": "fd544c81732fb359afc0d9341c37d0bf2c541fb7bdce1335b952228be7f7d3a6"
+  },
+  {
+    "project": "baseline",
+    "file": "artifacts/vectors-v7.json",
+    "url": "https://raw.githubusercontent.com/chimera-defi/pq-evm-blueprints/68ff0c8776e19897488c75dc0c856dbc59ce983d/baselines/evm-leanpcs-verifier/artifacts/vectors-v7.json",
+    "sha256": "91d1aac3993142bbdeb17fd93654ccbb6a895cd74aaa4e80133ce3f93827df67"
+  }
+]
