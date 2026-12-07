@@ -41,7 +41,8 @@ contract PqPrivacyPool8288 {
     uint256 public totalPoolBalance;
 
     bytes32[TREE_DEPTH] private peaks;
-    bytes32[TREE_DEPTH] public zeros;
+    // Keep the published mapping slot positions after the branch and zero arrays.
+    bytes32[TREE_DEPTH] private reservedZeroSlots;
 
     mapping(bytes32 => uint64) public historicalRoots; // root => epoch (0 = unknown)
     mapping(bytes32 => bool) public nullifiers;
@@ -80,7 +81,6 @@ contract PqPrivacyPool8288 {
 
         bytes32 z = bytes32(0);
         for (uint256 i = 0; i < TREE_DEPTH; i++) {
-            zeros[i] = z;
             peaks[i] = z;
             z = _hashPair(z, z);
         }
@@ -122,6 +122,12 @@ contract PqPrivacyPool8288 {
             case 18 { value := 0x5a2dce0a8a7f68bb74560f8f71837c2c2ebbcbf7fffb42ae1896f13f7c7479a0 }
             case 19 { value := 0xb46a28b6f55540f89444f63de0378e3d121be09e06cc9ded1c20e65876d36aa0 }
         }
+    }
+
+    /// @notice Deterministic empty-subtree roots exposed by the original fixed array.
+    function zeros(uint256 i) external view returns (bytes32) {
+        if (i >= TREE_DEPTH) assembly { revert(0, 0) }
+        return _emptyAt(i);
     }
 
     /// Reproduce the eager cache's public entry, including an incomplete left subtree.

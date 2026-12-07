@@ -31,6 +31,7 @@ def run(source, d):
         too_many = failure(call_data(pool, DEPOSIT, 1), 1)
         out_of_range = failure(call_data(pool, BRANCH, d), 0)
         assert states[-1] == observe()
+        assert failure(call_data(pool, 'zeros(uint256)', d), 0) == out_of_range
     return states, too_many, out_of_range
 
 if __name__ == '__main__':
