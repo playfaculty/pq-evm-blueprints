@@ -62,7 +62,7 @@ def tx(call,sender,data,to=None):
     assert int(receipt['status'],16)==1
     return receipt
 
-def measure(name,path,report,call):
+def measure(name,path,report,call,histograms):
     base=D/name
     artifact=json.loads(next(base.glob('out/LeanPcs*.sol/*.json')).read_text())
     runtime=bytes.fromhex(artifact['deployedBytecode']['object'][2:])
@@ -82,6 +82,7 @@ def measure(name,path,report,call):
         row=vals[prof][key]
         data=encode(artifact,row,1 if prof=='mca128' else 2)
         assert len(data)==b and b*16+ex==total
+        histograms[name,prof,key]=collections.Counter(data)
         zero=data.count(0); tokens=zero+4*(len(data)-zero)
         snap=call('evm_snapshot',[])
         assert int(call('eth_call',[{'from':sender,'to':addr,'data':'0x'+data.hex()},'latest']),16)==1
@@ -94,12 +95,14 @@ def measure(name,path,report,call):
 
 def main():
     manifest={}
+    histograms={}
     with local_chain() as call:
         for variant,path,log in [('baseline','vectors-v7.json','baseline.log'),('variant','vectors-v7.json','review/v7-guarded.log'),
             ('mainline','vectors.json','mainline.log'),('mainlinedfs','vectors.json','review/mainline-guarded.log'),('v6','vectors-v4.json','v6.log')]:
-            manifest[variant]=measure(variant,path,log,call)
+            manifest[variant]=measure(variant,path,log,call,histograms)
     for a,b in [('baseline','variant'),('mainline','mainlinedfs')]:
         for old,new in zip(manifest[a]['rows'],manifest[b]['rows'],strict=True):
+            assert histograms[a,old['profile'],old['key']]==histograms[b,new['profile'],new['key']]
             assert [old[k] for k in ('profile','key','abiBytes','abiZeroBytes','tokens')]==[new[k] for k in ('profile','key','abiBytes','abiZeroBytes','tokens')]
             assert old['harnessExec']-new['harnessExec']==old['freshTxGasUsed']-new['freshTxGasUsed']
     (D/'review/manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
